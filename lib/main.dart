@@ -5,7 +5,7 @@ void main() => runApp(CalculatorApp());
 // Корневой виджет приложения (StatelessWidget)
 class CalculatorApp extends StatelessWidget {
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) { 
    return MaterialApp(
     debugShowCheckedModeBanner: false,
     home: CalculatorScreen(
@@ -37,10 +37,11 @@ class CalculatorScreenState extends State<CalculatorScreen> {
   double result = 0;
 
 // Получение чисел из полей
-  double get firstValue => double.tryParse(firstController.text) ?? 0;
+  double get firstValue => double.tryParse(firstController.text) ?? 0; //Преобразует текст в число. Если пользователь ввел ерунду - будет 0
   double get secondValue => double.tryParse(secondController.text) ?? 0;
 
-  void resetCalculator() {
+
+  void resetCalculator() { // Метод который очищает поля и обнуляет результат
     setState(() { //Обновляет и перерисовывает виджет
       firstController.clear();
       secondController.clear();
@@ -50,27 +51,33 @@ class CalculatorScreenState extends State<CalculatorScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return Scaffold(  //Scaffold - каркас (скелет) экрана, создает стандартную структуру: верхняя панель (AppBar), тело экрана (body), фон, кнопки, меню и т.д.
       backgroundColor: const Color.fromARGB(255, 255, 215, 228),
-      appBar: AppBar(
+      appBar: AppBar( //AppBar - верхняяя панель приложения: заговолок, кнопки назад, меню
         title: Text('Mini calculator'),
         centerTitle: true,
         backgroundColor: const Color.fromARGB(255, 255, 103, 154),
       ),
       body: Padding(padding: EdgeInsets.all(20),
-      child: Column(
+      //Padding - отступы от краев экрана, чтобы элементы не прилипали к краям
+      child: Column( //Column - вертикальное расположение элементов, располагает виджеты сверху вниз
+      //child - один вложенный элемент
         mainAxisAlignment: MainAxisAlignment.center,
-        children: [
+        children: [ //children - список дочерних элементов внутри Column или Row [Text(...), SizedBox(...), Row(...),]
+        //Column = children (много)
+        //Container = child (один)
+
 // ----------- ПЕРВОЕ ЧИСЛО -----------        
-          TextField(
+          TextField( //TextField - поле ввода числа с клавиатуры
             controller: firstController,
-            keyboardType: TextInputType.number,
+            keyboardType: TextInputType.number, //keyboardType - тип клавиатуры (number - числа, text - текст, emailAddress - с @ и точкой)
             decoration: InputDecoration(
-              labelText: 'First number',
-              border: OutlineInputBorder(),
+              labelText: 'First number', //labelText - подпись внутри поля ввода
+              border: OutlineInputBorder(), //border - граница (рамка) вокруг поля ввода, чтобы TextField выглядел как "коробка", а не просто строка текста
+              //OutlineInputBorder() - тип рамки - прямоугольник с обводкой
             ),
           ),
-          SizedBox(height: 16),
+          SizedBox(height: 16), //SizedBox - пустое пронстранство, создает отступы между элементами
 
 // ----------- ВТОРОЕ ЧИСЛО -----------
           TextField(
@@ -84,25 +91,25 @@ class CalculatorScreenState extends State<CalculatorScreen> {
           SizedBox(height: 24),
 
 // ----------- КНОПКИ +  −  СБРОС -----------
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: [
-              ElevatedButton(
-              onPressed: () {
-                setState(() {
+          Row( //Row - располагает элементы по горизонтали
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly, //Равные расстояния между всеми элементами и краями
+            children: [ 
+              ElevatedButton( // Кнопка
+              onPressed: () { //onPressed - что происходит при нажатии
+                setState(() { //"Состояние изменилось - перерисуй экран". Без setState() числа бы не менялись, но на экране ничего не обновлялось 
                   result = firstValue + secondValue;
                 });
               }, 
-              child: Text('+', style: TextStyle(fontSize: 24),),
+              child: Text('+', style: TextStyle(fontSize: 24),), //child - что внутри кнопки (текст, иконка)
               ),
 
-              ElevatedButton(
+              ElevatedButton( 
               onPressed: () {
-                setState(() {
+                setState(() { 
                   result = firstValue - secondValue;
                 });
               }, 
-              child: Text('-', style: TextStyle(fontSize: 24),),
+              child: Text('-', style: TextStyle(fontSize: 24),), 
               ),
 
               ElevatedButton(
@@ -139,16 +146,16 @@ class CalculatorScreenState extends State<CalculatorScreen> {
           SizedBox(height: 30),
 
 // ----------- РЕЗУЛЬТАТ -----------
-          Container(
+          Container( //Container - коробка в которой можно задать: цвет, размер, фон, рамки, тень
             width: double.infinity,
             padding: EdgeInsets.all(16),
-            decoration: BoxDecoration(
+            decoration: BoxDecoration( //BoxDecoration - оформление Container
               color: Colors.pink.shade200,
               borderRadius: BorderRadius.circular(12),
             ),
             child: Text(
               'Result: $result',
-              textAlign: TextAlign.center,
+              textAlign: TextAlign.center, //Выравнивание текста
               style: TextStyle(
                 fontSize: 28,
                 fontWeight: FontWeight.bold,
